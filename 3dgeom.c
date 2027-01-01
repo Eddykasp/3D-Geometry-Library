@@ -1,4 +1,5 @@
 #include "3dgeom.h"
+#include <stdio.h>
 
 //global constants
 
@@ -55,7 +56,12 @@ VECTOR cross_product(VECTOR a, VECTOR b)
 
 VECTOR rotate_vector(VECTOR x, LINE a, float angle)
 {
-    return vsum(vsmul(x, cos(angle)), vsmul(cross_product(x, a.l), sin(angle)));
+    VECTOR offset = init_vector_points(a.p, x);
+    VECTOR parallel = vsmul(a.l, dot_product(offset, a.l));
+    VECTOR perpendicular = init_vector_points(parallel, offset);
+    VECTOR rotated = vsum(vsmul(perpendicular, cos(angle)),
+                          vsmul(cross_product(perpendicular, a.l), sin(angle)));
+    return vsum(a.p, vsum(parallel, rotated));
 }
 
 //tools
