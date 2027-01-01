@@ -27,7 +27,7 @@ typedef struct cuboid{
 }CUBOID;
 
 //globals
-VECTOR I, J, K;
+extern VECTOR I, J, K;
 
 //vector functions
 //init
@@ -40,6 +40,7 @@ VECTOR vsmul(VECTOR v, float n);
 float get_length(VECTOR v);
 float dot_product(VECTOR a, VECTOR b);
 VECTOR cross_product(VECTOR a, VECTOR b);
+// Rotate point x about the line from init_line; positive angles turn I toward -J about K.
 VECTOR rotate_vector(VECTOR x, LINE a, float angle);
 
 //tools
